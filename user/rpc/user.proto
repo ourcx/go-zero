@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package User;
+
+option go_package = "./user";
+
+message IdRequest {
+  string id = 1;
+}
+
+message UserResponse {
+  string id = 1;    // 用户ID
+  string name = 2;  // 用户名
+  bool gender = 3;  // 性别
+}
+
+service User {
+  rpc getUser(IdRequest) returns (UserResponse);
+}
